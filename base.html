@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}"/>
+</head>
+<body>
+<header>
+    <div id="header_container">
+        <h1>fee</h1>
+        <nav id="nav_bar">
+            <a href="/">Accueil</a>
+            <a href="/admin/">admin</a>
+            {% if request.user.is_authenticated %}
+            <div class="avatar_container">
+                <span>{{ request.user.username }}</span>
+                  <img class="message_avatar" src="{% static 'images/FS.png' %}" alt="{{ request.user.username}}" src=""/>
+            </div>
+            {% else %}
+            <a href="/admin/login/?next=/">Se connecter</a>
+            {% endif %}
+        </nav>
+    </div>
+    </header>
+
+<div id="container">
+{% block content %}
+{% endblock %}
+    </div>
+</body>
+</html>
